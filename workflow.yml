@@ -1,0 +1,14 @@
+name: Synthetic gate qualification
+on: workflow_dispatch
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test -s README.md
+  smoke:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          test ! -f fixture.txt || ! grep -Fxq failure fixture.txt || exit 42
+          printf '%s\n' synthetic-smoke-ok
